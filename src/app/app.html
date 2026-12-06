@@ -1,0 +1,19 @@
+<main class="main">
+  <mat-toolbar class="toolbar">
+    <button matIconButton [matMenuTriggerFor]="menu" aria-label="Open navigation menu">
+      <span aria-hidden="true">☰</span>
+    </button>
+    <mat-menu #menu="matMenu">
+      @for (item of pagelist; track $index) {
+        @if (item.path) {
+          <button mat-menu-item (click)="navigate(item.path)">{{ item.path }}</button>
+        }
+      }
+    </mat-menu>
+    <span class="app-title">My Appssdd</span>
+    <span class="toolbar-spacer"></span>
+    <button matIconButton aria-label="Favorites"><span aria-hidden="true">♡</span></button>
+    <button matIconButton aria-label="Share"><span aria-hidden="true">↗</span></button>
+  </mat-toolbar>
+  <div class="page-content"><router-outlet /></div>
+</main>
